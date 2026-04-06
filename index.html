@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schmidt Klimatechnik GmbH | Bewahren Sie einen kühlen Kopf</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1a3a5c',
+                        accent: '#00b4d8',
+                        'bg-light': '#f4f7fb',
+                        'text-dark': '#1a1a2e',
+                        'brand-yellow': '#ffcc00', // Für Akzente wie im Original
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        display: ['Syne', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        [x-cloak] { display: none !important; }
+        .hero-gradient {
+            background: linear-gradient(to bottom, rgba(26, 58, 92, 0.4) 0%, rgba(26, 58, 92, 0.8) 100%);
+        }
+    </style>
+</head>
+<body class="font-sans text-text-dark bg-white antialiased" x-data="{ mobileMenu: false }">
+
+    <!-- Header -->
+    <header class="absolute w-full z-50 py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <i data-lucide="snowflake" class="text-white w-8 h-8"></i>
+                <div class="flex flex-col">
+                    <span class="font-display font-bold text-xl leading-none text-white">SCHMIDT</span>
+                    <span class="text-[10px] tracking-[0.2em] uppercase font-bold text-accent">Klimatechnik GmbH</span>
+                </div>
+            </div>
+            
+            <nav class="hidden md:flex items-center gap-10 text-white text-sm font-medium">
+                <a href="#leistungen" class="hover:text-accent transition-colors">Leistungen</a>
+                <a href="#einsatzbereiche" class="hover:text-accent transition-colors">Einsatzbereiche</a>
+                <a href="#service" class="hover:text-accent transition-colors">Service</a>
+                <a href="#kontakt" class="hover:text-accent transition-colors">Kontakt</a>
+            </nav>
+
+            <a href="#kontakt" class="hidden md:inline-flex items-center gap-2 border border-white/30 bg-white/10 backdrop-blur-md text-white px-6 py-2.5 rounded-full text-sm font-bold hover:bg-white hover:text-primary transition-all">
+                Jetzt anfragen <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center text-center overflow-hidden">
+        <img src="https://www.schmidt-klimatechnik.de/images/s/c/h/m/i/schmidt-klimatechnik-firma-aussen-bfc1bb6b.jpg?g-eec53981" alt="Schmidt Klimatechnik" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 hero-gradient"></div>
+        
+        <div class="relative z-10 max-w-5xl px-4">
+            <h1 class="text-5xl md:text-7xl font-black text-white mb-12 font-display leading-tight">
+                Das richtige Klima<br>leise & effizient.
+            </h1>
+
+            <!-- Klima-Check Bar -->
+            <div class="bg-white rounded-full p-2 shadow-2xl flex flex-col md:flex-row items-center max-w-4xl mx-auto">
+                <div class="flex-1 flex items-center gap-4 px-6 py-3 border-b md:border-b-0 md:border-r border-gray-100">
+                    <i data-lucide="home" class="text-accent w-5 h-5"></i>
+                    <div class="text-left">
+                        <p class="text-[10px] uppercase font-bold text-gray-400">Objekttyp</p>
+                        <select class="text-sm font-bold text-primary outline-none bg-transparent">
+                            <option>Einfamilienhaus</option>
+                            <option>Wohnung</option>
+                            <option>Büro/Gewerbe</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="flex-1 flex items-center gap-4 px-6 py-3 border-b md:border-b-0 md:border-r border-gray-100">
+                    <i data-lucide="thermometer" class="text-accent w-5 h-5"></i>
+                    <div class="text-left">
+                        <p class="text-[10px] uppercase font-bold text-gray-400">Leistung</p>
+                        <p class="text-sm font-bold text-primary">Kühlen & Heizen</p>
+                    </div>
+                </div>
+                <div class="flex-1 flex items-center gap-4 px-6 py-3">
+                    <i data-lucide="map-pin" class="text-accent w-5 h-5"></i>
+                    <div class="text-left">
+                        <p class="text-[10px] uppercase font-bold text-gray-400">Region</p>
+                        <p class="text-sm font-bold text-primary">Bayern / München</p>
+                    </div>
+                </div>
+                <button class="w-full md:w-auto bg-primary text-white px-10 py-4 rounded-full font-bold hover:bg-accent transition-all flex items-center justify-center gap-2">
+                    Anfrage <i data-lucide="search" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="mt-16 flex justify-between items-end text-white/70 text-xs">
+                <div class="flex items-center gap-4">
+                    <span class="font-bold text-white text-lg">100%</span>
+                    <span class="text-left leading-tight">ZERTIFIZIERTER<br>FACHBETRIEB</span>
+                    <div class="flex gap-1">
+                        <i data-lucide="star" class="w-3 h-3 fill-accent text-accent"></i>
+                        <i data-lucide="star" class="w-3 h-3 fill-accent text-accent"></i>
+                        <i data-lucide="star" class="w-3 h-3 fill-accent text-accent"></i>
+                        <i data-lucide="star" class="w-3 h-3 fill-accent text-accent"></i>
+                        <i data-lucide="star" class="w-3 h-3 fill-accent text-accent"></i>
+                    </div>
+                </div>
+                <p class="max-w-xs text-right hidden md:block">
+                    Erleben Sie Komfort in seiner reinsten Form. Modernste Inverter-Technologie, flüsterleiser Betrieb und nachhaltige Effizienz.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leistungen Section -->
+    <section id="leistungen" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <p class="text-accent font-bold text-xs uppercase tracking-widest mb-3">Unsere Leistungen</p>
+                    <h2 class="text-4xl md:text-5xl font-black text-primary font-display">Ihr Weg zum perfekten<br>Wohlfühlklima</h2>
+                </div>
+                <a href="#kontakt" class="hidden md:flex items-center gap-2 border border-gray-200 px-6 py-3 rounded-full text-sm font-bold hover:bg-bg-light transition-all">
+                    Alle Leistungen <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="group cursor-pointer">
+                    <div class="relative h-[450px] rounded-3xl overflow-hidden mb-4">
+                        <img src="https://images.unsplash.com/photo-1585338107529-13afc5f02586?auto=format&fit=crop&q=80&w=800" alt="Privat" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-8 left-8 text-white">
+                            <h3 class="text-2xl font-bold mb-1">Privat-Klima</h3>
+                            <p class="text-white/70 text-sm">ab 1.490 € / Montage</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="group cursor-pointer">
+                    <div class="relative h-[450px] rounded-3xl overflow-hidden mb-4">
+                        <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&q=80&w=800" alt="Wärmepumpen" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-8 left-8 text-white">
+                            <h3 class="text-2xl font-bold mb-1">Wärmepumpen</h3>
+                            <p class="text-white/70 text-sm">Staatlich förderfähig</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="group cursor-pointer">
+                    <div class="relative h-[450px] rounded-3xl overflow-hidden mb-4">
+                        <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&q=80&w=800" alt="Gewerbe" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-8 left-8 text-white">
+                            <h3 class="text-2xl font-bold mb-1">Gewerbe-Kälte</h3>
+                            <p class="text-white/70 text-sm">Präzision für Profis</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Einsatzbereiche Section -->
+    <section id="einsatzbereiche" class="py-24 bg-bg-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p class="text-accent font-bold text-xs uppercase tracking-widest mb-3">Die Klima-Systeme</p>
+            <h2 class="text-4xl md:text-5xl font-black text-primary font-display mb-4">Pionierarbeit in der Technik</h2>
+            <p class="text-gray-500 max-w-2xl mb-12">Unsere Systeme sind 100% energieeffizient und bieten höchsten Komfort ohne Lärm und unnötigen Verbrauch.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- System 1 -->
+                <div class="bg-white p-4 rounded-3xl shadow-sm border border-gray-100">
+                    <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&q=80&w=800" alt="Daikin" class="w-full h-48 object-cover rounded-2xl mb-6">
+                    <h3 class="text-xl font-bold text-primary mb-2">Daikin Emura</h3>
+                    <p class="text-gray-400 text-sm mb-6">Das Design-Wunder für gehobene Wohnansprüche.</p>
+                    <div class="flex justify-between items-center pt-4 border-t border-gray-50">
+                        <span class="text-[10px] font-bold text-gray-400 uppercase">Effizienz</span>
+                        <span class="text-sm font-bold text-primary">A+++</span>
+                    </div>
+                </div>
+                <!-- System 2 -->
+                <div class="bg-white p-4 rounded-3xl shadow-sm border border-gray-100">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=800" alt="Mitsubishi" class="w-full h-48 object-cover rounded-2xl mb-6">
+                    <h3 class="text-xl font-bold text-primary mb-2">Mitsubishi Diamond</h3>
+                    <p class="text-gray-400 text-sm mb-6">Höchste Filterleistung für Allergiker und Büros.</p>
+                    <div class="flex justify-between items-center pt-4 border-t border-gray-50">
+                        <span class="text-[10px] font-bold text-gray-400 uppercase">Effizienz</span>
+                        <span class="text-sm font-bold text-primary">A+++</span>
+                    </div>
+                </div>
+                <!-- System 3 -->
+                <div class="bg-white p-4 rounded-3xl shadow-sm border border-gray-100">
+                    <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&q=80&w=800" alt="Panasonic" class="w-full h-48 object-cover rounded-2xl mb-6">
+                    <h3 class="text-xl font-bold text-primary mb-2">Panasonic Etherea</h3>
+                    <p class="text-gray-400 text-sm mb-6">Smarte Cloud-Steuerung und Nanoe-X Technologie.</p>
+                    <div class="flex justify-between items-center pt-4 border-t border-gray-50">
+                        <span class="text-[10px] font-bold text-gray-400 uppercase">Effizienz</span>
+                        <span class="text-sm font-bold text-primary">A+++</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Section -->
+    <section id="service" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-20 items-center">
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&q=80&w=1000" alt="Wartung" class="rounded-[40px] shadow-2xl">
+                    <div class="absolute -bottom-6 -right-6 bg-brand-yellow px-8 py-4 rounded-2xl shadow-xl font-bold flex items-center gap-3">
+                        <i data-lucide="shield-check"></i> Meisterbetrieb
+                    </div>
+                </div>
+                <div>
+                    <p class="text-accent font-bold text-xs uppercase tracking-widest mb-3">Exklusiver Service</p>
+                    <h2 class="text-4xl md:text-6xl font-black text-primary font-display mb-8 leading-tight">Ihr Partner für<br>Wartung & Notdienst</h2>
+                    <p class="text-gray-500 text-lg mb-10">Ob regelmäßiger Check oder schnelle Hilfe im Störungsfall – unsere Techniker bieten den perfekten, reibungslosen Rahmen für Ihre Anlagen.</p>
+                    
+                    <div class="grid grid-cols-2 gap-8 mb-12">
+                        <div class="flex items-center gap-4">
+                            <i data-lucide="settings" class="text-accent"></i>
+                            <span class="font-bold text-sm">24/7 Support</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <i data-lucide="zap" class="text-accent"></i>
+                            <span class="font-bold text-sm">Original-Teile</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <i data-lucide="shield" class="text-accent"></i>
+                            <span class="font-bold text-sm">Zertifiziert</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <i data-lucide="user-check" class="text-accent"></i>
+                            <span class="font-bold text-sm">Eigener Meister</span>
+                        </div>
+                    </div>
+
+                    <button class="bg-primary text-white px-10 py-5 rounded-full font-bold hover:bg-accent transition-all">
+                        Jetzt Service anfragen
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kontakt Section -->
+    <section id="kontakt" class="py-24 bg-primary text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-20">
+                <div>
+                    <h2 class="text-4xl md:text-6xl font-black font-display mb-12">Kontakt & Anfahrt</h2>
+                    <div class="space-y-10">
+                        <div class="flex items-start gap-6">
+                            <div class="bg-white/10 p-4 rounded-2xl"><i data-lucide="map-pin" class="text-accent"></i></div>
+                            <div>
+                                <p class="text-gray-400 text-xs uppercase font-bold mb-1">Büro</p>
+                                <p class="text-lg">Wilpertingerstraße 8, 85375 Neufahrn</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-6">
+                            <div class="bg-white/10 p-4 rounded-2xl"><i data-lucide="phone" class="text-accent"></i></div>
+                            <div>
+                                <p class="text-gray-400 text-xs uppercase font-bold mb-1">Telefon</p>
+                                <p class="text-lg">+49 8165 / 9998658</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-6">
+                            <div class="bg-white/10 p-4 rounded-2xl"><i data-lucide="mail" class="text-accent"></i></div>
+                            <div>
+                                <p class="text-gray-400 text-xs uppercase font-bold mb-1">E-Mail</p>
+                                <p class="text-lg">info@schmidt-klimatechnik.de</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="rounded-[40px] overflow-hidden grayscale opacity-80 border border-white/10 h-[450px]">
+                    <!-- Platzhalter für Map -->
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2652.84654321!2d11.6634567!3d48.3189012!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x479e69367890123%3A0x1234567890!2sWilpertingerstr.%208%2C%2085375%20Neufahrn%20bei%20Freising!5e0!3m2!1sde!2sde!4v1234567890" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-primary py-12 border-t border-white/10 text-center">
+        <div class="flex flex-col items-center gap-6">
+            <div class="flex items-center gap-3">
+                <i data-lucide="snowflake" class="text-white w-6 h-6"></i>
+                <span class="font-display font-bold text-white uppercase tracking-widest">Schmidt Klimatechnik</span>
+            </div>
+            <p class="text-gray-500 text-xs">© 2024 Schmidt Klimatechnik GmbH. Bewahren Sie einen kühlen Kopf.</p>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
